@@ -1,0 +1,1594 @@
+# PROJECT DEVELOPMENT MEMORANDUM
+
+# AI Molecular Discovery Engine
+## Protein-Guided Molecular Fragment Generation, Optimization, Interaction Prediction and Interactive 3D Analysis
+
+**Project category:** Artificial Intelligence, Computational Drug Discovery, Cheminformatics, Structural Bioinformatics and Generative Molecular Design.
+
+**Product vision:** Build an integrated AI-powered research platform that allows researchers to provide a biological target and starting molecular fragments, generate target-compatible molecular candidates, evaluate their properties and interactions, prioritize promising candidates, and inspect the results through an interactive three-dimensional interface.
+
+---
+
+# PART I — PROJECT DEFINITION
+
+## 1. Executive Summary
+
+The proposed project aims to develop an AI-powered molecular discovery platform that assists researchers in designing and prioritizing small molecules for specific biological targets.
+
+The central concept is to allow a researcher to provide:
+
+- A biological target represented by a protein structure.
+- One or more starting molecular fragments.
+- A target binding pocket or region of interest.
+- Molecular design objectives and constraints.
+
+The platform will analyze the protein structure, characterize its binding pocket, generate candidate molecules using fragment-based molecular generation, predict potential protein–ligand interactions, evaluate molecular properties and rank candidates for further investigation.
+
+The system will integrate six major computational capabilities:
+
+1. Protein structure and binding-pocket analysis.
+2. Molecular fragment linking, growing and merging.
+3. Protein-conditioned molecular generation.
+4. Protein–ligand interaction prediction.
+5. Multi-objective molecular optimization.
+6. Experimental feedback and active learning.
+
+These capabilities will be accessible through a web-based research application with an interactive three-dimensional molecular workspace.
+
+The initial development will build upon the existing molecular fragment-generation prototype. The project will progressively evolve from a fragment-design and prioritization engine into a protein-guided molecular discovery platform.
+
+An important development principle is to reuse and benchmark established research implementations rather than unnecessarily rebuilding methods that have already been demonstrated. The project's original contribution should emerge from the integration, adaptation, evaluation and improvement of these methods.
+
+## 2. Project Objectives
+
+### Primary objective
+
+Develop a computational platform capable of generating novel, chemically valid and potentially biologically relevant small molecules using molecular fragments and protein structural information.
+
+### Specific objectives
+
+1. Process protein structures and extract binding-pocket information.
+2. Represent protein pockets and molecular fragments using suitable machine-learning representations.
+3. Generate molecules through fragment linking, growing and merging.
+4. Condition molecular generation on protein structure.
+5. Predict protein–ligand poses and potential interactions.
+6. Estimate molecular properties, ADMET indicators and synthetic accessibility.
+7. Rank candidates using multi-objective optimization.
+8. Incorporate experimental measurements into subsequent design cycles.
+9. Provide an interactive 3D research environment.
+10. Validate the system against published research methods and established computational baselines.
+
+---
+
+# PART II — FUNCTIONAL AND SCIENTIFIC REQUIREMENTS
+
+## 3. Capability 1: Protein Structure Analysis
+
+### Purpose
+
+Analyze the biological target supplied by the researcher and extract information necessary for molecular generation and interaction evaluation.
+
+### Input
+
+- PDB structures.
+- mmCIF structures.
+- Experimentally determined protein structures.
+- Predicted protein structures, subject to quality assessment.
+- Protein–ligand complexes containing known ligands.
+
+### Required operations
+
+**Structure preprocessing**
+
+- Parse protein chains, residues and atoms.
+- Identify missing residues and structural inconsistencies.
+- Handle alternate conformations.
+- Identify existing ligands, cofactors and ions.
+- Prepare protein structures for downstream computational analysis.
+
+**Binding-pocket identification**
+
+- Identify potential ligand-binding pockets.
+- Estimate pocket dimensions and geometry.
+- Identify surrounding amino acids.
+- Characterize the local chemical environment.
+- Extract pocket coordinates and relevant spatial features.
+
+The researcher should be able to select a binding pocket automatically or manually.
+
+**Protein representation**
+
+Represent the binding pocket using a suitable three-dimensional representation.
+
+A potential graph representation:
+
+- Nodes: amino acids, selected atoms or structural points.
+- Node features: residue identity, chemical properties and coordinates.
+- Edges: spatial proximity and relevant structural relationships.
+- Edge features: distances, orientations and geometric information.
+
+Potential architectures include GNNs, GATs and E(3)-equivariant geometric neural networks.
+
+### Expected output
+
+A processed protein structure, binding-pocket representation, residue-level information and machine-readable spatial representation.
+
+## 4. Capability 2: Molecular Fragment Generation
+
+### Purpose
+
+Extend the existing fragment-generation prototype into a more general molecular design engine.
+
+### Input
+
+- One or more molecular fragments.
+- Molecular scaffolds.
+- SMILES.
+- SDF or MOL files.
+- Fragments selected from chemical databases.
+
+### Required operations
+
+**Fragment linking**
+
+- Identify chemically compatible attachment points.
+- Generate possible linkers.
+- Preserve required starting fragments.
+- Control linker length and structural constraints.
+- Generate chemically valid candidates.
+
+**Fragment growing**
+
+Extend an existing fragment by introducing new chemical groups or substructures.
+
+**Fragment merging**
+
+Identify opportunities to combine compatible fragments into a larger molecule.
+
+**Candidate diversity**
+
+Avoid generating large numbers of nearly identical candidates.
+
+### Candidate model families
+
+- Gated Graph Neural Networks.
+- Graph Attention Networks.
+- Graph autoregressive models.
+- Variational Graph Autoencoders.
+- Junction Tree Variational Autoencoders.
+- Reinforcement Learning.
+- Generative Flow Networks.
+- Diffusion-based molecular generation.
+- Equivariant 3D generative models.
+
+The implementation agent must compare suitable approaches rather than assume that all model families should be implemented.
+
+### Expected output
+
+- Validated molecular structures.
+- SMILES representations.
+- Molecular graphs.
+- 3D conformers.
+- Fragment preservation indicators.
+- Structural novelty and diversity metrics.
+
+## 5. Capability 3: Protein-Conditioned Molecular Generation
+
+### Purpose
+
+Ensure that the biological target influences the molecular generation process.
+
+The model must not generate molecules independently and only evaluate them against the protein afterward.
+
+### Proposed architecture
+
+**Protein encoder**
+
+Extracts structural and chemical representations from the binding pocket.
+
+**Molecular encoder**
+
+Encodes the starting fragments and their chemical properties.
+
+**Cross-modal conditioning module**
+
+Combines protein and molecular representations through attention or another appropriate conditioning mechanism.
+
+**Generative decoder**
+
+Generates molecular structures conditioned on both the target protein and starting fragments.
+
+### Conceptual data flow
+
+Protein structure → Protein encoder → Protein representation.
+
+Starting fragments → Molecular encoder → Molecular representation.
+
+Protein representation + Molecular representation → Conditioning module → Generative decoder → Candidate molecules.
+
+### Training objectives
+
+- Chemical validity.
+- Fragment preservation.
+- Molecular diversity.
+- Protein-pocket compatibility.
+- Plausible three-dimensional conformations.
+- Favorable molecular properties.
+
+## 6. Capability 4: Protein–Ligand Interaction Prediction
+
+### Purpose
+
+Evaluate whether generated molecules can plausibly occupy the target binding pocket.
+
+### Required operations
+
+**Molecular docking**
+
+Predict possible ligand poses in the binding pocket.
+
+**Interaction identification**
+
+Identify potential:
+
+- Hydrogen bonds.
+- Hydrophobic interactions.
+- Electrostatic interactions.
+- Aromatic interactions.
+- Salt bridges.
+- Other relevant non-covalent interactions.
+
+**Structural compatibility**
+
+Evaluate:
+
+- Steric clashes.
+- Ligand orientation.
+- Pocket occupancy.
+- Conformational plausibility.
+- Protein–ligand geometry.
+
+**Affinity estimation**
+
+Use suitable scoring functions and machine-learning models to estimate binding affinity.
+
+The system should retain separate outputs for docking scores, affinity estimates and confidence measurements.
+
+Predicted interactions must not be presented as experimentally confirmed binding.
+
+## 7. Capability 5: Multi-Objective Molecular Optimization
+
+Evaluate candidates using multiple criteria.
+
+| Objective | Evaluation |
+|---|---|
+| Binding compatibility | Predicted protein–ligand interaction |
+| Selectivity | Potential interactions with related targets |
+| Solubility | Predicted aqueous solubility |
+| Drug-likeness | Physicochemical properties |
+| Toxicity | Computational toxicity indicators |
+| ADME | Absorption, distribution, metabolism and excretion |
+| Stability | Chemical and metabolic stability |
+| Synthesizability | Estimated synthetic accessibility |
+| Novelty | Structural novelty relative to known compounds |
+| Diversity | Variation across generated candidates |
+
+Potential optimization methods:
+
+- Weighted multi-objective scoring.
+- Pareto optimization.
+- Bayesian optimization.
+- Reinforcement learning.
+- Active learning.
+
+The platform should retain individual property scores and uncertainties rather than presenting only one combined score.
+
+## 8. Capability 6: Experimental Feedback
+
+Implement a design–make–test–learn cycle.
+
+1. Generate molecular candidates.
+2. Evaluate and prioritize candidates.
+3. Allow researchers to select candidates for experimental testing.
+4. Upload laboratory measurements.
+5. Compare predictions with experimental results.
+6. Identify model errors and limitations.
+7. Update suitable predictive models.
+8. Generate a new candidate set.
+
+Experimental measurements may include:
+
+- Binding affinity.
+- IC50.
+- EC50.
+- Solubility.
+- Experimental toxicity.
+- Other relevant assay results.
+
+The system must store measurement units, assay conditions, data provenance and model versions.
+
+Model updates must be validated against independent data rather than automatically retraining on every uploaded result.
+
+---
+
+# PART III — ACADEMIC RESEARCH AND EXISTING IMPLEMENTATIONS
+
+## 9. Research Integration Strategy
+
+This section is a mandatory technical reference for the AI agent or developers implementing the project.
+
+The objective is to identify existing academic methods and open-source implementations that can be:
+
+1. Studied to understand the relevant scientific methodology.
+2. Used as baselines for quantitative evaluation.
+3. Integrated as independent computational components.
+4. Adapted where necessary.
+5. Compared against the proposed system to establish its contribution.
+
+**Important implementation instruction:** Do not rebuild an existing research method from scratch if its official implementation can be used reliably. First inspect the paper, official repository, pretrained weights, dataset requirements, software dependencies and license.
+
+The selected projects cover complementary capabilities. They are not interchangeable, and they should not all be combined into one model.
+
+## 10. Molecular Fragment Linking and Generation Baselines
+
+### 10.1. DiffLinker
+
+**Research paper:** *Equivariant 3D-Conditional Diffusion Model for Molecular Linker Design.*
+
+Publication: Nature Machine Intelligence, 2024.
+
+Paper: https://www.nature.com/articles/s42256-024-00815-9
+
+Official GitHub: https://github.com/igashov/DiffLinker
+
+**Research contribution**
+
+DiffLinker introduces an E(3)-equivariant 3D conditional diffusion model for molecular linker design.
+
+Given disconnected molecular fragments in three-dimensional space, the model generates atoms between the fragments to construct a complete molecule.
+
+Its capabilities include:
+
+- Linking multiple molecular fragments.
+- Generating linker atoms in 3D.
+- Learning attachment positions.
+- Conditioning generation on protein-pocket information.
+- Generating chemically diverse candidates.
+
+**Role in this project**
+
+DiffLinker should be the principal research baseline for three-dimensional fragment linking.
+
+The implementation agent should:
+
+1. Study the architecture and training methodology.
+2. Reproduce its inference workflow.
+3. Test it on the project's selected fragment-linking benchmark.
+4. Evaluate generated molecules using the same metrics as our model.
+5. Investigate how protein-pocket conditioning can be incorporated into the proposed architecture.
+
+**Required comparison**
+
+Compare the proposed generator and DiffLinker on:
+
+- Chemical validity.
+- Fragment preservation.
+- Uniqueness.
+- Novelty.
+- Diversity.
+- Linker geometry.
+- Synthetic accessibility.
+- Protein-pocket compatibility.
+
+**Integration priority:** Very high.
+
+### 10.2. DeLinker
+
+**Research paper:** *Deep Generative Models for 3D Linker Design.*
+
+Journal of Chemical Information and Modeling, 2020.
+
+Paper: https://pmc.ncbi.nlm.nih.gov/articles/PMC7189367/
+
+Official GitHub: https://github.com/oxpig/DeLinker
+
+**Research contribution**
+
+DeLinker uses graph-based deep generative modeling and structural information to connect molecular fragments.
+
+It considers the relative distances and orientations of the fragments when designing the linker.
+
+The paper investigates:
+
+- Fragment linking.
+- Scaffold hopping.
+- PROTAC design.
+- The importance of 3D structural information in molecular generation.
+
+**Role in this project**
+
+Use DeLinker as an established graph-based 3D linker-generation baseline.
+
+The implementation agent should investigate:
+
+- How its fragment representations are constructed.
+- How distance and orientation influence generation.
+- How its graph generation process differs from DiffLinker.
+- Whether its outputs provide a useful comparison against the current prototype.
+
+**Integration priority:** High.
+
+### 10.3. GRELinker
+
+**Research paper:** *GRELinker: A Graph-Based Generative Model for Molecular Linker Design with Reinforcement and Curriculum Learning.*
+
+Journal of Chemical Information and Modeling, 2024.
+
+Paper: https://pubmed.ncbi.nlm.nih.gov/38241022/
+
+Official GitHub: https://github.com/howzh728/GRELinker
+
+**Research contribution**
+
+GRELinker combines:
+
+- Gated Graph Neural Networks.
+- Reinforcement learning.
+- Curriculum learning.
+
+The model was developed to generate molecular linkers with desirable molecular properties.
+
+The paper investigates optimization of properties such as LogP, synthesizability and predicted bioactivity, including a fragment-based drug-discovery application using docking scores.
+
+**Role in this project**
+
+GRELinker is particularly relevant to the existing prototype because the prototype also uses Gated Graph Neural Networks.
+
+The implementation agent should:
+
+1. Inspect its GNN architecture.
+2. Study its reinforcement-learning reward design.
+3. Investigate its curriculum-learning approach.
+4. Reproduce appropriate fragment-linking experiments.
+5. Compare its optimization results with the existing prototype.
+6. Evaluate whether reinforcement learning can improve our candidate-generation process.
+
+**Integration priority:** Very high.
+
+### 10.4. Additional linker-generation research
+
+The agent should also investigate:
+
+- SyntaLinker: https://github.com/hello-maker/SyntaLinker
+- Related graph-based fragment-linking methods.
+- Published linker-generation benchmarks.
+
+These methods should be considered additional baselines where their datasets and tasks are compatible.
+
+---
+
+## 11. Protein-Pocket-Conditioned Molecular Generation Baselines
+
+### 11.1. Pocket2Mol
+
+**Research paper:** *Pocket2Mol: Efficient Molecular Sampling Based on 3D Protein Pockets.*
+
+International Conference on Machine Learning, 2022.
+
+Paper: https://arxiv.org/abs/2205.07249
+
+Official GitHub: https://github.com/pengxingang/Pocket2Mol
+
+**Research contribution**
+
+Pocket2Mol uses an E(3)-equivariant generative architecture to generate molecules conditioned on three-dimensional protein pockets.
+
+It models both spatial relationships and chemical bonding information.
+
+**Role in this project**
+
+Use Pocket2Mol as a target-conditioned de novo molecular generation baseline.
+
+Although it is not primarily a fragment-linking model, it is important for evaluating whether our protein-conditioned generation component can produce competitive candidates.
+
+The agent should:
+
+- Reproduce pocket-conditioned generation.
+- Evaluate generated molecules against the same target structures.
+- Compare molecular validity, diversity and property profiles.
+- Investigate whether its protein representation can inform our architecture.
+
+**Integration priority:** High.
+
+### 11.2. TargetDiff
+
+**Research paper:** *3D Equivariant Diffusion for Target-Aware Molecule Generation and Affinity Prediction.*
+
+International Conference on Learning Representations, 2023.
+
+Paper: https://openreview.net/forum?id=kJqXEPXMsE0
+
+Official GitHub: https://github.com/guanjq/targetdiff
+
+**Research contribution**
+
+TargetDiff introduces an equivariant diffusion approach for target-aware molecular generation and affinity prediction.
+
+It provides a relevant reference for integrating three-dimensional protein-pocket information into molecular generation.
+
+**Role in this project**
+
+Use TargetDiff to investigate:
+
+- Protein-pocket-conditioned molecular generation.
+- Three-dimensional diffusion architectures.
+- Joint consideration of molecular generation and affinity-related objectives.
+- Evaluation of generated molecules against target proteins.
+
+The repository also contains pretrained models and inference examples that should be inspected before implementing a comparable component.
+
+**Integration priority:** Very high.
+
+### 11.3. PocketXMol
+
+**Research paper:** *Unified Modeling of 3D Molecular Generation via Atomic Interactions with PocketXMol.*
+
+Cell, 2026.
+
+Official GitHub: https://github.com/pengxingang/PocketXMol
+
+**Research contribution**
+
+PocketXMol presents a pocket-interacting molecular generative foundation model.
+
+The repository describes applications including:
+
+- Small-molecule docking.
+- Molecular conformation generation.
+- Structure-based drug design.
+- Fragment linking and growing.
+- PROTAC design.
+- Peptide-related design tasks.
+
+**Role in this project**
+
+Investigate PocketXMol as a newer research reference for unified protein-pocket interaction modeling.
+
+The implementation agent should examine its architecture and assess whether it offers a practical pretrained component or useful design principles.
+
+It must not automatically become a required dependency. Its computational requirements, repository status, model availability and licensing must first be assessed.
+
+**Integration priority:** Research and evaluation priority.
+
+---
+
+## 12. Protein–Ligand Docking and Interaction Baselines
+
+### 12.1. DiffDock
+
+**Research paper:** *DiffDock: Diffusion Steps, Twists, and Turns for Molecular Docking.*
+
+International Conference on Learning Representations, 2023.
+
+Paper: https://arxiv.org/abs/2210.01776
+
+Official GitHub: https://github.com/gcorso/DiffDock
+
+**Research contribution**
+
+DiffDock treats molecular docking as a generative diffusion problem.
+
+It predicts ligand poses by modeling translational, rotational and torsional degrees of freedom.
+
+**Role in this project**
+
+Use DiffDock as a principal deep-learning docking baseline.
+
+The system should use it to:
+
+- Predict possible ligand poses.
+- Evaluate protein–ligand structural compatibility.
+- Compare candidate binding poses.
+- Obtain confidence information where supported.
+
+The agent should also inspect DiffDock-L and determine which version is appropriate for the intended benchmark.
+
+**Integration priority:** Very high.
+
+### 12.2. GNINA
+
+**Research paper:** *GNINA 1.0: Molecular Docking with Deep Learning.*
+
+Journal of Cheminformatics, 2021.
+
+Paper: https://jcheminf.biomedcentral.com/articles/10.1186/s13321-021-00522-2
+
+Official GitHub: https://github.com/gnina/gnina
+
+**Research contribution**
+
+GNINA integrates convolutional neural networks into molecular docking and scoring.
+
+It supports CNN-based pose rescoring and refinement.
+
+**Role in this project**
+
+Use GNINA as an additional docking and scoring baseline.
+
+It should be compared with:
+
+- AutoDock Vina scoring.
+- DiffDock pose prediction.
+- Our proposed interaction-scoring model.
+
+The agent should evaluate whether using more than one docking or scoring method improves candidate prioritization.
+
+**Integration priority:** Very high.
+
+### 12.3. AutoDock Vina
+
+Official GitHub: https://github.com/ccsb-scripps/AutoDock-Vina
+
+**Role in this project**
+
+Use AutoDock Vina as a classical docking baseline.
+
+It will provide a useful reference for determining whether deep-learning-based docking or scoring improves the computational workflow.
+
+It should not be treated as an experimental binding-affinity measurement.
+
+**Integration priority:** Very high.
+
+---
+
+## 13. Molecular Building and Experimental Feedback Baseline
+
+### 13.1. FEgrow
+
+**Research paper:** *An Open-Source Molecular Builder and Free Energy Preparation Workflow.*
+
+Communications Chemistry, 2022.
+
+Paper: https://www.nature.com/articles/s42004-022-00754-9
+
+Official GitHub: https://github.com/cole-group/FEgrow
+
+**Research contribution**
+
+FEgrow provides an open-source molecular-building workflow for constructing related ligands within protein binding pockets.
+
+Its newer functionality includes active learning and computational acceleration.
+
+**Role in this project**
+
+FEgrow should be studied for:
+
+- Molecular growing within protein pockets.
+- Structure-aware ligand construction.
+- Interactive molecular design.
+- Preparation for free-energy calculations.
+- Active-learning workflows.
+
+It is particularly relevant for connecting molecular design with iterative optimization.
+
+**Integration priority:** High.
+
+---
+
+## 14. Molecular Property Prediction Baseline
+
+### 14.1. Chemprop
+
+Official GitHub: https://github.com/chemprop/chemprop
+
+**Research contribution**
+
+Chemprop provides message-passing neural networks for molecular property prediction.
+
+It supports predictive tasks involving molecular representations and experimental property datasets.
+
+**Role in this project**
+
+Use Chemprop as a property-prediction baseline for suitable tasks.
+
+Potential applications:
+
+- Solubility.
+- Lipophilicity.
+- Toxicity indicators.
+- Molecular property prediction.
+- ADMET-related tasks, subject to appropriate training data.
+
+The implementation agent should compare Chemprop with the existing ESOL GNN.
+
+The comparison should use identical data splits and evaluation metrics.
+
+**Integration priority:** High.
+
+### 14.2. RDKit
+
+Official GitHub: https://github.com/rdkit/rdkit
+
+**Role in this project**
+
+RDKit should be a core cheminformatics dependency.
+
+It should be used for:
+
+- SMILES parsing.
+- Molecular sanitization.
+- Chemical validity.
+- Molecular descriptors.
+- Fingerprints.
+- Substructure analysis.
+- Conformer generation.
+- Similarity calculations.
+- Molecular file conversion.
+
+RDKit is a supporting scientific toolkit, not a replacement for the proposed generative model.
+
+**Integration priority:** Essential.
+
+---
+
+# PART IV — BASELINE INTEGRATION REQUIREMENTS
+
+## 15. Baseline Selection Matrix
+
+The following matrix defines which methods should be used to evaluate each capability.
+
+| Project component | Principal baseline | Additional baseline |
+|---|---|---|
+| Fragment linking | DiffLinker | DeLinker |
+| GNN linker generation | GRELinker | Existing prototype |
+| Protein-conditioned generation | TargetDiff | Pocket2Mol |
+| Newer pocket interaction modeling | PocketXMol | TargetDiff |
+| Molecular docking | DiffDock | AutoDock Vina |
+| Docking rescoring | GNINA | Vina scoring |
+| Protein-pocket ligand growing | FEgrow | DeLinker |
+| Molecular property prediction | Chemprop | Existing ESOL GNN |
+| Molecular preprocessing | RDKit | Existing processing pipeline |
+
+The table is an initial baseline plan. The agent must verify that each method can be evaluated on compatible tasks and datasets before making direct performance comparisons.
+
+## 16. Required Baseline Integration Procedure
+
+The implementation agent must follow this procedure for every selected research repository.
+
+### Step 1 — Scientific inspection
+
+Read the associated research paper.
+
+Extract:
+
+- Scientific problem.
+- Model architecture.
+- Input representations.
+- Output representations.
+- Training datasets.
+- Training objectives.
+- Evaluation metrics.
+- Reported limitations.
+
+### Step 2 — Repository inspection
+
+Inspect the official GitHub repository.
+
+Identify:
+
+- Python and CUDA requirements.
+- PyTorch version.
+- External dependencies.
+- Pretrained model availability.
+- Dataset download requirements.
+- Inference scripts.
+- Training scripts.
+- Evaluation scripts.
+- License.
+- Repository maintenance status.
+
+### Step 3 — Reproducibility
+
+Before integrating a baseline into the main platform, execute its inference or evaluation pipeline independently.
+
+Do not assume that a repository is operational simply because its code is publicly available.
+
+Record:
+
+- Installation results.
+- Hardware requirements.
+- Inference time.
+- Memory consumption.
+- Model output.
+- Reproduction limitations.
+
+### Step 4 — Standardized interface
+
+Create a modular adapter for each baseline.
+
+Each adapter should accept standardized input structures and return standardized outputs.
+
+For example:
+
+**Molecular generation adapter**
+
+Input:
+- Protein structure.
+- Binding-pocket coordinates.
+- Starting fragments.
+- Generation constraints.
+
+Output:
+- Generated molecules.
+- Molecular structures.
+- SMILES.
+- Conformers.
+- Generation metadata.
+
+**Docking adapter**
+
+Input:
+- Protein structure.
+- Molecular candidate.
+- Binding-pocket definition.
+
+Output:
+- Predicted poses.
+- Scores.
+- Confidence information where available.
+- Output structures.
+
+**Property prediction adapter**
+
+Input:
+- Molecular structure.
+
+Output:
+- Predicted properties.
+- Units.
+- Model identifier.
+- Uncertainty where supported.
+
+### Step 5 — Benchmark comparison
+
+All relevant methods should be evaluated on common data splits and comparable input conditions.
+
+The system should not compare scores from different models as if they were directly interchangeable.
+
+### Step 6 — Integration decision
+
+For each baseline, record whether it should be:
+
+- Integrated directly as an external tool.
+- Used as a pretrained inference model.
+- Adapted or fine-tuned.
+- Reimplemented after careful study.
+- Retained exclusively as an evaluation baseline.
+
+The decision must consider performance, reproducibility, computational cost, compatibility and licensing.
+
+---
+
+# PART V — DATASETS
+
+## 17. Protein Structure Data
+
+| Database | Purpose |
+|---|---|
+| Protein Data Bank | Experimental protein structures and complexes |
+| AlphaFold Protein Structure Database | Predicted protein structures |
+
+Primary source: https://www.rcsb.org/
+
+## 18. Molecular and Chemical Data
+
+| Database | Purpose |
+|---|---|
+| PubChem | Molecular structures and chemical information |
+| ChEMBL | Bioactive molecules and experimental measurements |
+| ZINC | Commercially available chemical compounds |
+| DrugBank | Drug and target information |
+| QM9 | Small-molecule and quantum-chemical properties |
+
+## 19. Protein–Ligand Data
+
+| Dataset | Purpose |
+|---|---|
+| PDBbind | Protein–ligand structures and affinity measurements |
+| BindingDB | Binding affinity data |
+| ChEMBL | Bioactivity measurements |
+| CrossDocked | Protein–ligand structural data for docking and generation |
+
+## 20. Molecular Property Data
+
+| Dataset | Purpose |
+|---|---|
+| ESOL | Aqueous solubility |
+| FreeSolv | Hydration free energy |
+| Lipophilicity datasets | Lipophilicity prediction |
+| Tox21 | Toxicity-related tasks |
+| ClinTox | Clinical toxicity classification |
+| MoleculeNet | Molecular machine-learning benchmarks |
+
+### Data preparation requirements
+
+- Remove duplicate records.
+- Standardize molecular structures.
+- Preserve stereochemistry where relevant.
+- Check protein and ligand structure quality.
+- Harmonize assay units.
+- Record experimental conditions.
+- Track dataset versions.
+- Avoid train/test leakage.
+- Use scaffold and protein-aware splits where appropriate.
+
+The implementation agent must also verify database access conditions and licenses before commercial use.
+
+---
+
+# PART VI — TECHNICAL ARCHITECTURE
+
+## 21. Core Software Modules
+
+### Module A — Protein Processing
+
+Responsibilities:
+
+- Structure parsing.
+- Protein preprocessing.
+- Pocket identification.
+- Protein graph construction.
+- Structural feature extraction.
+
+### Module B — Molecular Processing
+
+Responsibilities:
+
+- SMILES parsing.
+- Molecular graph construction.
+- Fragment extraction.
+- Attachment-point identification.
+- Chemical validation.
+- Conformer generation.
+
+### Module C — Molecular Generation
+
+Responsibilities:
+
+- Fragment linking.
+- Fragment growing.
+- Fragment merging.
+- Protein-conditioned generation.
+- Candidate diversity management.
+
+### Module D — Interaction Prediction
+
+Responsibilities:
+
+- Protein and ligand preparation.
+- Docking.
+- Pose evaluation.
+- Interaction identification.
+- Affinity estimation.
+
+### Module E — Molecular Optimization
+
+Responsibilities:
+
+- Property prediction.
+- ADMET prediction.
+- Synthetic accessibility.
+- Novelty assessment.
+- Multi-objective ranking.
+
+### Module F — Data and Experimental Feedback
+
+Responsibilities:
+
+- Database management.
+- Experiment tracking.
+- Experimental measurement ingestion.
+- Model versioning.
+- Active learning.
+
+### Module G — Application Interface
+
+Responsibilities:
+
+- User accounts.
+- Research projects.
+- Protein and fragment uploads.
+- Experiment configuration.
+- Molecular generation.
+- Candidate exploration.
+- 3D visualization.
+- Export and reporting.
+
+---
+
+# PART VII — TRAINING AND EVALUATION
+
+## 22. Training Strategy
+
+The project should combine pretrained models, established computational chemistry methods and newly developed models.
+
+It should not attempt to train every component from scratch.
+
+### Stage 1 — Existing prototype audit
+
+Inspect and refactor the existing code.
+
+Its current functionality includes:
+
+- Fragment combination using predefined linkers.
+- Molecular structure generation.
+- Molecular descriptor calculation.
+- ESOL-based solubility prediction.
+- Three-dimensional conformer generation.
+
+It does not yet establish protein-conditioned generation or validated protein–ligand interaction prediction.
+
+### Stage 2 — Fragment-generation benchmarking
+
+Compare the existing model with:
+
+- GRELinker.
+- DeLinker.
+- DiffLinker.
+
+### Stage 3 — Protein processing
+
+Develop protein preprocessing and binding-pocket identification.
+
+### Stage 4 — Docking and interaction analysis
+
+Integrate and benchmark:
+
+- AutoDock Vina.
+- DiffDock.
+- GNINA.
+
+### Stage 5 — Protein-conditioned generation
+
+Investigate and compare:
+
+- Pocket2Mol.
+- TargetDiff.
+- DiffLinker with protein conditioning.
+- PocketXMol.
+
+### Stage 6 — Property prediction
+
+Compare the existing ESOL GNN with Chemprop and suitable task-specific models.
+
+### Stage 7 — Multi-objective optimization
+
+Introduce candidate selection and optimization using multiple predictive objectives.
+
+### Stage 8 — Experimental feedback
+
+Develop the data ingestion and active-learning workflow.
+
+## 23. Evaluation Metrics
+
+| Component | Metrics |
+|---|---|
+| Molecular generation | Validity, uniqueness, novelty and diversity |
+| Fragment preservation | Substructure retention |
+| Linker generation | Linker geometry and recovery metrics |
+| Protein-conditioned generation | Pocket compatibility and chemical validity |
+| Docking | Pose RMSD and pose success rate |
+| Affinity prediction | RMSE, MAE, R², Pearson and Spearman |
+| Property prediction | RMSE, MAE and task-specific classification metrics |
+| Optimization | Pareto performance and constraint satisfaction |
+| Active learning | Improvement relative to data and experiment budget |
+
+Use independent test sets and appropriate baselines.
+
+Where possible, evaluate on targets and molecular scaffolds not represented in training data.
+
+---
+
+# PART VIII — INTERACTIVE WEB PLATFORM
+
+## 24. Product Interface
+
+The final deliverable must include a functional web-based research platform.
+
+The interface should provide a unified environment for uploading protein structures, selecting fragments, configuring generation, inspecting candidates, comparing predictions and exporting results.
+
+## 25. Main Interface Screens
+
+### A. Research Dashboard
+
+Display:
+
+- Active projects.
+- Protein targets.
+- Generation jobs.
+- Number of generated candidates.
+- Completed analyses.
+- Recent experimental results.
+- Model and workflow status.
+
+### B. Protein Workspace
+
+Researchers should be able to:
+
+- Upload PDB and mmCIF files.
+- Search protein structures.
+- Select protein chains.
+- Identify binding pockets.
+- Manually select pocket regions.
+- Inspect surrounding amino acids.
+- Save targets to research projects.
+
+### C. Molecular Fragment Workspace
+
+Researchers should be able to:
+
+- Upload molecular fragments.
+- Paste SMILES.
+- Import SDF files.
+- Search chemical databases.
+- Inspect molecular structures.
+- Select attachment points.
+- Define fragments to preserve.
+
+### D. Molecular Generation Configuration
+
+Allow researchers to configure:
+
+- Number of molecules.
+- Starting fragments.
+- Linking, growing or merging.
+- Molecular size constraints.
+- Maximum molecular weight.
+- Functional-group restrictions.
+- Structural similarity constraints.
+- Protein target and binding pocket.
+- Optimization objectives.
+
+### E. Candidate Explorer
+
+Display:
+
+- Molecular structure.
+- SMILES.
+- Molecular weight.
+- LogP.
+- TPSA.
+- Hydrogen-bond donors and acceptors.
+- Rotatable bonds.
+- Solubility predictions.
+- Drug-likeness indicators.
+- Synthetic accessibility estimates.
+- Interaction and docking results.
+- Prediction uncertainty.
+- Novelty indicators.
+
+Allow filtering, sorting and candidate comparison.
+
+### F. Interactive 3D Molecular Workspace
+
+This is a core product component.
+
+Researchers should be able to:
+
+**Protein visualization**
+
+- Rotate and zoom the protein.
+- Switch between cartoon, ribbon, surface and stick representations.
+- Highlight the binding pocket.
+- Select amino acids.
+- Inspect residue information.
+
+**Ligand visualization**
+
+- Display molecules in three dimensions.
+- Rotate and inspect conformations.
+- Highlight functional groups.
+- Inspect molecular attachment points.
+
+**Interaction visualization**
+
+- Highlight hydrogen bonds.
+- Display hydrophobic contacts.
+- Show electrostatic interactions where supported.
+- Identify steric clashes.
+- Highlight interacting amino acids.
+- Display relevant distances.
+
+**Candidate comparison**
+
+- Select multiple molecules.
+- Compare predicted poses.
+- Compare interaction patterns.
+- Inspect structural differences.
+- Compare molecular properties.
+
+### G. Experimental Results Workspace
+
+Allow researchers to:
+
+- Upload experimental measurements.
+- Associate measurements with candidate molecules.
+- Record assay conditions.
+- Compare predicted and experimental results.
+- Review historical design cycles.
+
+### H. Export and Reporting
+
+Support:
+
+- SMILES.
+- SDF and MOL.
+- Protein–ligand complex structures.
+- Candidate ranking tables.
+- Molecular property reports.
+- Interaction analysis.
+- 3D visualization images.
+- Research summaries.
+
+All results must retain model versions and input provenance.
+
+## 26. Proposed Interface Technologies
+
+**Frontend**
+
+- React or Next.js.
+- TypeScript.
+- Tailwind CSS.
+- Three.js or React Three Fiber.
+
+**Molecular visualization**
+
+- Mol*.
+- 3Dmol.js.
+- RDKit molecular depiction tools.
+
+**Backend**
+
+- Python.
+- FastAPI.
+- PyTorch.
+- PyTorch Geometric.
+- RDKit.
+
+**Data storage**
+
+- PostgreSQL.
+- Object storage for structures and generated files.
+
+**Background computation**
+
+- Celery or an equivalent job framework.
+- Redis or a suitable message broker.
+- GPU-enabled workers.
+
+The application must support asynchronous computational jobs so that long-running generation and docking workflows do not block the interface.
+
+---
+
+# PART IX — COMMERCIAL PRODUCT
+
+## 27. Initial Product Positioning
+
+The first product should be positioned as:
+
+**An AI-Assisted Molecular Fragment Design and Prioritization Platform.**
+
+Its primary purpose is to help computational chemists and research groups generate, evaluate and prioritize candidate molecules.
+
+It should not initially claim to discover clinically effective drugs or independently identify treatments.
+
+## 28. Target Customers
+
+- Academic computational chemistry laboratories.
+- Structural biology research groups.
+- Pharmaceutical research teams.
+- Biotechnology startups.
+- Contract research organizations.
+- Drug-discovery research organizations.
+
+## 29. Initial Revenue Model
+
+Begin with a software-supported computational research service.
+
+A research group provides a protein target and starting fragments. The platform generates and evaluates candidates and produces structured computational reports.
+
+Potential revenue sources:
+
+1. Paid computational molecular-design projects.
+2. Protein–ligand analysis services.
+3. Research collaboration agreements.
+4. Subscription access.
+5. API access.
+6. Enterprise licensing.
+
+The first priority is to demonstrate that researchers value the results and are willing to pay for them.
+
+---
+
+# PART X — IMPLEMENTATION ROADMAP
+
+## 30. Development Phases
+
+| Phase | Main activity | Deliverable |
+|---|---|---|
+| 1 | Audit existing code | Reproducible prototype |
+| 2 | Implement GRELinker, DeLinker and DiffLinker benchmarks | Fragment-generation comparison |
+| 3 | Improve fragment generation | Molecular generation engine |
+| 4 | Implement molecular property baselines | Property evaluation engine |
+| 5 | Implement protein preprocessing | Protein analysis engine |
+| 6 | Integrate Vina, DiffDock and GNINA | Docking and interaction pipeline |
+| 7 | Investigate Pocket2Mol, TargetDiff and PocketXMol | Target-conditioned generation benchmark |
+| 8 | Develop protein-conditioned generation | Target-aware molecular generator |
+| 9 | Develop multi-objective optimization | Candidate prioritization engine |
+| 10 | Build backend and application interface | Functional research platform |
+| 11 | Implement interactive 3D workspace | Molecular visualization environment |
+| 12 | Integrate experimental feedback | Design–make–test–learn workflow |
+| 13 | Benchmark and validate | Scientific evaluation report |
+| 14 | Conduct pilot projects | Initial commercial product |
+
+The interface can be developed in parallel with the computational modules once their input/output specifications are established.
+
+---
+
+# PART XI — REPOSITORY AND IMPLEMENTATION INSTRUCTIONS
+
+## 31. Proposed Project Repository Structure
+
+The implementation should use a modular repository structure.
+
+```text
+ai-molecular-discovery-engine/
+│
+├── README.md
+├── LICENSE
+├── pyproject.toml
+├── docker-compose.yml
+│
+├── docs/
+│   ├── project_memo.md
+│   ├── scientific_references.md
+│   ├── architecture.md
+│   ├── datasets.md
+│   ├── baseline_integration.md
+│   ├── evaluation_protocol.md
+│   └── model_cards/
+│
+├── configs/
+│   ├── protein.yaml
+│   ├── generation.yaml
+│   ├── docking.yaml
+│   └── optimization.yaml
+│
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   ├── benchmark/
+│   └── splits/
+│
+├── models/
+│   ├── protein_encoder/
+│   ├── molecular_encoder/
+│   ├── generative/
+│   ├── interaction/
+│   ├── property_prediction/
+│   └── optimization/
+│
+├── baselines/
+│   ├── grelinker/
+│   ├── delinker/
+│   ├── difflinker/
+│   ├── pocket2mol/
+│   ├── targetdiff/
+│   ├── pocketxmol/
+│   ├── diffdock/
+│   ├── gnina/
+│   ├── vina/
+│   ├── fegrow/
+│   └── chemprop/
+│
+├── src/
+│   ├── protein/
+│   ├── molecular/
+│   ├── generation/
+│   ├── docking/
+│   ├── interactions/
+│   ├── properties/
+│   ├── optimization/
+│   ├── feedback/
+│   ├── evaluation/
+│   └── pipelines/
+│
+├── backend/
+│   ├── api/
+│   ├── services/
+│   ├── database/
+│   ├── workers/
+│   └── schemas/
+│
+├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── dashboard/
+│   ├── protein-workspace/
+│   ├── molecular-designer/
+│   ├── candidate-explorer/
+│   └── visualization/
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── scientific/
+│   └── regression/
+│
+├── experiments/
+│   ├── generation/
+│   ├── docking/
+│   ├── property_prediction/
+│   └── optimization/
+│
+└── scripts/
+    ├── download_data.py
+    ├── preprocess_proteins.py
+    ├── preprocess_molecules.py
+    ├── run_generation.py
+    ├── run_docking.py
+    ├── evaluate_models.py
+    └── benchmark_baselines.py
+```
+
+This is a proposed structure. The agent may refine it based on actual integration requirements, but it must preserve modular separation between models, external baselines, APIs and the frontend.
+
+## 32. Mandatory Instructions for the AI Implementation Agent
+
+The AI agent responsible for implementing the project must follow these requirements.
+
+**1. Study before implementing**
+
+Read the papers and inspect the official repositories listed in this memo before selecting architectures.
+
+**2. Audit the existing prototype**
+
+Understand what is already implemented, identify errors and establish reproducible performance before modifying it.
+
+**3. Reuse appropriate pretrained models**
+
+Do not train expensive models from scratch when suitable pretrained models and inference implementations exist.
+
+**4. Establish baselines first**
+
+Implement and evaluate the relevant baseline methods before claiming that the proposed model is better.
+
+**5. Avoid unnecessary duplication**
+
+Use established software for standard molecular operations, docking and visualization where appropriate.
+
+**6. Maintain modularity**
+
+Every computational component must be independently testable and replaceable.
+
+**7. Track scientific provenance**
+
+Record input structures, dataset versions, model checkpoints, configurations, prediction results and software versions.
+
+**8. Validate every prediction**
+
+Do not present docking scores or machine-learning outputs as experimental proof.
+
+**9. Build the interface as part of the product**
+
+The final project must include the functional web application and interactive 3D molecular workspace.
+
+**10. Check commercial licensing**
+
+Before incorporating external repositories, pretrained weights or datasets into a commercial product, verify their licenses and applicable restrictions.
+
+The license of a GitHub repository does not automatically establish the commercial-use rights of every dataset, model weight or external dependency it references.
+
+**11. Document all integrations**
+
+Maintain a baseline integration register showing:
+
+- Research paper.
+- Official repository.
+- License.
+- Model version.
+- Integration method.
+- Required dependencies.
+- Dataset requirements.
+- Reproduction status.
+- Benchmark results.
+- Known limitations.
+
+**12. Do not claim superiority without evidence**
+
+Any claim that the proposed system outperforms GRELinker, DiffLinker, TargetDiff or another method must be supported by a fair and reproducible evaluation.
+
+---
+
+# PART XII — SCIENTIFIC SUCCESS AND FINAL DELIVERABLES
+
+## 33. Scientific Success Criteria
+
+The project should demonstrate:
+
+- Chemically valid molecular generation.
+- Meaningful structural diversity.
+- Fragment preservation.
+- Protein-aware generation.
+- Plausible protein–ligand poses.
+- Reliable interaction analysis.
+- Competitive molecular property prediction.
+- Multi-objective candidate prioritization.
+- Reproducible benchmarking.
+- Appropriate uncertainty reporting.
+
+Long-term validation should incorporate experimental evidence from collaborating laboratories.
+
+## 34. Final Deliverables
+
+### Computational deliverables
+
+1. Protein structure analysis module.
+2. Binding-pocket identification module.
+3. Molecular fragment-processing module.
+4. Fragment-generation engine.
+5. Protein-conditioned molecular generation model.
+6. Protein–ligand docking and interaction pipeline.
+7. Molecular property and ADMET prediction modules.
+8. Multi-objective optimization engine.
+9. Experimental feedback and active-learning module.
+
+### Software deliverables
+
+1. Modular Python backend.
+2. REST API.
+3. Database and project-management system.
+4. Background computation system.
+5. Interactive web application.
+6. Three-dimensional protein–ligand visualization workspace.
+7. Candidate comparison and reporting system.
+
+### Scientific deliverables
+
+1. Dataset documentation.
+2. Model architecture documentation.
+3. Training and evaluation reports.
+4. Baseline comparison report.
+5. Reproducible experiments.
+6. Model cards and scientific limitations.
+7. Scientific validation report.
+
+### Commercial deliverables
+
+1. Functional initial product.
+2. Demonstration workflow.
+3. Pilot research projects.
+4. Customer feedback.
+5. Initial computational research service.
+
+---
+
+# 35. CONCLUSION
+
+The AI Molecular Discovery Engine is intended to evolve from a molecular fragment-generation prototype into a protein-guided molecular design and prioritization platform.
+
+Its central contribution will be the integration of molecular generation, protein structural information, protein–ligand interaction analysis, multi-objective optimization and experimental feedback into one coherent computational workflow.
+
+The project will build upon established research methods, including DiffLinker, DeLinker, GRELinker, Pocket2Mol, TargetDiff, DiffDock, GNINA, FEgrow and Chemprop.
+
+These implementations will serve as scientific references, reusable computational components where appropriate, and quantitative baselines.
+
+The platform will provide researchers with a complete interactive environment to configure molecular design experiments, visualize protein–ligand interactions in three dimensions, compare candidate molecules and export computational results.
+
+The immediate priority is to establish a reliable fragment-generation and evaluation engine. Protein-pocket analysis, protein-conditioned generation and docking integration will then progressively expand its capabilities.
+
+The long-term objective is to develop a scientifically credible and commercially useful research platform that helps researchers make better-informed decisions about which molecular candidates should advance to laboratory investigation.
+
+**Proposed product identity:**
+
+AI Molecular Discovery Engine — a protein-guided platform for molecular fragment generation, optimization, interaction analysis and computational prioritization.

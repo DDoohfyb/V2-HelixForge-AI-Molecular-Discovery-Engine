@@ -1,0 +1,1170 @@
+# PROJECT DEVELOPMENT MEMORANDUM
+
+# AI Molecular Discovery Engine
+### Protein-Guided Molecular Fragment Generation, Optimization and Interactive 3D Analysis
+
+**Project Category:** Artificial Intelligence / Computational Drug Discovery / Cheminformatics / Structural Bioinformatics
+
+**Product Vision:** Develop an AI-powered molecular discovery platform that enables researchers to use protein structures and molecular fragments to generate, evaluate, optimize and prioritize new small-molecule candidates for experimental investigation.
+
+---
+
+# 1. EXECUTIVE SUMMARY
+
+The proposed project aims to develop an AI-powered molecular discovery engine capable of assisting researchers in designing small molecules for specific biological targets.
+
+The central idea is to allow a researcher to provide:
+
+- A biological target, represented by a protein structure.
+- One or more starting molecular fragments.
+- A target binding pocket or a region of interest.
+- Molecular design objectives and constraints.
+
+The system will then analyze the protein structure, characterize its binding pocket, generate new molecular candidates using fragment-based molecular generation techniques, predict their potential interactions with the target, evaluate their physicochemical and drug-like properties, and rank the candidates according to multiple optimization criteria.
+
+Unlike conventional molecular generation systems that primarily generate chemically valid molecules without explicitly considering a biological target, this platform will progressively integrate protein structural information into the molecular generation and optimization process.
+
+The objective is to move beyond generating molecular structures and develop a complete computational workflow that helps researchers identify which molecules deserve further investigation.
+
+The platform will combine:
+
+1. Protein structure analysis.
+2. Molecular fragment linking, growing and merging.
+3. Protein-conditioned molecular generation.
+4. Protein–ligand interaction prediction.
+5. Multi-objective molecular optimization.
+6. Experimental feedback and active learning.
+7. Interactive three-dimensional molecular visualization.
+
+The final deliverable will be a web-based research platform supported by a modular AI backend, molecular and protein databases, computational chemistry tools, and an interactive 3D workspace.
+
+The initial development will focus on a scientifically credible fragment-design and prioritization engine. More advanced capabilities, particularly protein-conditioned generation and experimental feedback, will be introduced progressively.
+
+# 2. PROJECT VISION AND OBJECTIVES
+
+## 2.1. Long-Term Vision
+
+Develop an integrated computational platform that assists pharmaceutical researchers, biotechnology companies, computational chemists and academic laboratories in designing and prioritizing small molecules against biological targets.
+
+The platform should eventually support a complete computational design workflow:
+
+**Biological target → Protein analysis → Fragment selection → Molecular generation → Interaction prediction → Molecular optimization → Candidate prioritization → Experimental validation → Model improvement.**
+
+## 2.2. Primary Objective
+
+Develop an AI system capable of generating novel, chemically valid and potentially biologically relevant small molecules by combining molecular fragments and incorporating information about a target protein's three-dimensional structure.
+
+## 2.3. Specific Objectives
+
+The project will pursue the following objectives:
+
+1. Develop a protein-processing pipeline capable of extracting structural and chemical information from protein structures.
+2. Implement molecular fragment linking, growing and merging algorithms.
+3. Develop a protein-conditioned molecular generation architecture.
+4. Integrate computational methods for predicting protein–ligand interactions.
+5. Develop predictive models for molecular properties, drug-likeness and early ADMET indicators.
+6. Implement multi-objective optimization and candidate-ranking algorithms.
+7. Establish a feedback mechanism for incorporating experimental measurements.
+8. Develop an interactive web interface with three-dimensional protein and molecular visualization.
+9. Validate the computational workflow using established datasets and published benchmarks.
+10. Establish the technical foundation for a commercial computational drug-discovery product.
+
+# 3. FUNCTIONAL REQUIREMENTS
+
+The platform will be organized around six principal computational capabilities.
+
+## 3.1. Protein Structure Analysis
+
+### Purpose
+
+The first component will process the biological target supplied by the researcher and extract information necessary for molecular generation and interaction evaluation.
+
+### Input
+
+The system should accept:
+
+- Protein Data Bank (PDB) files.
+- mmCIF structure files.
+- Protein structures obtained from recognized structural databases.
+- Predicted protein structures, subject to quality assessment.
+- Protein structures containing known ligands or reference molecules.
+
+Potential structure sources include:
+
+- Protein Data Bank (PDB).
+- AlphaFold Protein Structure Database.
+- Researcher-uploaded protein structures.
+
+### Required Operations
+
+**A. Structure preprocessing**
+
+The system should:
+
+- Parse the protein structure.
+- Identify protein chains.
+- Identify amino acids and their coordinates.
+- Handle missing residues and structural inconsistencies.
+- Identify existing ligands, ions and relevant cofactors.
+- Identify alternate conformations and structural issues.
+- Prepare the structure for downstream computational analysis.
+
+**B. Binding-pocket identification**
+
+The system should identify potential ligand-binding pockets.
+
+It should extract:
+
+- Pocket coordinates.
+- Pocket volume and geometric characteristics.
+- Pocket surface properties.
+- Nearby amino acids.
+- Local electrostatic and chemical characteristics.
+- Potential ligand interaction regions.
+
+The platform should support two approaches:
+
+1. Automatic binding-pocket identification.
+2. Manual selection of a binding region by the researcher.
+
+**C. Protein representation**
+
+The protein should be represented in a format suitable for machine learning.
+
+A protein pocket may be represented as a spatial graph:
+
+- Nodes: amino acids, selected atoms or structural points.
+- Node features: amino-acid identity, physicochemical properties and spatial information.
+- Edges: spatial proximity, residue relationships and selected interaction relationships.
+- Edge features: distance, orientation and relevant geometric descriptors.
+
+Potential architectures include Graph Neural Networks, Graph Attention Networks and three-dimensional geometric neural networks.
+
+### Expected Output
+
+A processed protein structure, binding-pocket representation, residue-level information and a machine-readable protein graph or spatial representation.
+
+---
+
+## 3.2. Molecular Fragment Generation and Construction
+
+### Purpose
+
+Develop the central molecular generation component, extending the existing fragment-linking prototype.
+
+The model should generate candidate molecules from one or more starting molecular fragments while preserving their important structural characteristics.
+
+### Input
+
+The researcher should be able to provide:
+
+- One molecular fragment.
+- Two molecular fragments.
+- Multiple molecular fragments.
+- A complete molecular scaffold.
+- SMILES representations.
+- SDF or MOL files.
+
+The system should also support fragment selection from a molecular database.
+
+### Required Operations
+
+**A. Fragment identification**
+
+The system should identify:
+
+- Molecular atoms.
+- Chemical bonds.
+- Functional groups.
+- Potential attachment points.
+- Aromatic systems.
+- Ring structures.
+- Relevant stereochemical information.
+
+**B. Fragment linking**
+
+The model should:
+
+- Identify chemically compatible attachment points.
+- Generate potential connecting linkers.
+- Evaluate linker length and geometry.
+- Preserve the original fragments.
+- Generate multiple chemically valid candidates.
+
+**C. Fragment growing**
+
+The system should progressively extend an existing molecular fragment by introducing new chemical groups or substructures.
+
+**D. Fragment merging**
+
+The system should identify opportunities to combine compatible molecular fragments into a larger molecular structure.
+
+**E. Candidate diversity**
+
+The generation engine should avoid returning hundreds of nearly identical molecules.
+
+It should produce structurally diverse candidates while respecting the researcher's constraints.
+
+### Potential Model Architectures
+
+The project should investigate:
+
+- Graph Neural Networks.
+- Graph Attention Networks.
+- Variational Graph Autoencoders.
+- Junction Tree Variational Autoencoders.
+- Graph-based autoregressive models.
+- Reinforcement Learning.
+- Generative Flow Networks.
+- Diffusion-based molecular generation.
+- Equivariant three-dimensional generative models.
+
+These are candidate approaches for investigation, not components that must all be implemented. The final architecture should be selected through benchmarking.
+
+### Expected Output
+
+A collection of generated molecular structures, including:
+
+- SMILES.
+- Molecular graphs.
+- Three-dimensional conformers.
+- Fragment-to-candidate relationships.
+- Chemical validity indicators.
+- Structural diversity information.
+
+---
+
+## 3.3. Protein-Conditioned Molecular Generation
+
+### Purpose
+
+This component will provide one of the most important differentiating capabilities of the platform.
+
+Molecular generation should be influenced by the protein's binding pocket rather than being performed independently of the biological target.
+
+### Core Concept
+
+The generative model will receive two principal representations:
+
+1. A molecular representation.
+2. A protein binding-pocket representation.
+
+The model should learn to generate molecules that preserve desirable fragment characteristics while considering the structural and chemical environment of the target protein.
+
+### Proposed Architecture
+
+A possible architecture consists of:
+
+**Protein Encoder**
+
+Processes the protein binding pocket using a spatial graph or geometric neural network.
+
+**Molecular Encoder**
+
+Processes the starting fragments using a molecular graph neural network.
+
+**Cross-Modal Interaction Module**
+
+Combines protein and molecular representations through attention or another suitable conditioning mechanism.
+
+**Molecular Generation Decoder**
+
+Generates molecular structures conditioned on the protein and starting fragments.
+
+### Conceptual Data Flow
+
+Protein structure → Protein encoder → Protein representation
+
+Starting fragments → Molecular encoder → Molecular representation
+
+Protein representation + Molecular representation → Conditioning module → Generative decoder → New molecular candidates.
+
+### Training Objectives
+
+The model should be trained to balance:
+
+- Chemical validity.
+- Fragment preservation.
+- Molecular diversity.
+- Compatibility with the binding-pocket environment.
+- Plausible three-dimensional conformations.
+- Favorable predicted molecular properties.
+
+The system should not assume that a molecule is biologically active simply because it is generated in the presence of a protein structure.
+
+---
+
+## 3.4. Protein–Ligand Interaction Prediction
+
+### Purpose
+
+Evaluate the potential compatibility between generated molecular candidates and the target protein.
+
+This component should determine whether a candidate can plausibly occupy the binding pocket and identify possible interactions.
+
+### Required Operations
+
+For every candidate, the system should evaluate:
+
+**A. Molecular docking**
+
+Estimate possible ligand poses within the protein binding pocket.
+
+**B. Interaction identification**
+
+Identify possible:
+
+- Hydrogen bonds.
+- Hydrophobic interactions.
+- Electrostatic interactions.
+- Aromatic interactions.
+- Salt bridges.
+- Other relevant non-covalent interactions.
+
+**C. Structural compatibility**
+
+Evaluate:
+
+- Steric clashes.
+- Ligand orientation.
+- Pocket occupancy.
+- Conformational plausibility.
+- Protein–ligand geometric compatibility.
+
+**D. Binding estimation**
+
+Generate approximate binding scores or affinity estimates using suitable computational methods.
+
+Where appropriate, investigate:
+
+- Molecular docking scoring functions.
+- Machine-learning scoring models.
+- Three-dimensional geometric neural networks.
+- Structure-based affinity prediction.
+- Molecular dynamics and related computational methods for selected candidates.
+
+### Important Scientific Limitation
+
+Docking scores and machine-learning predictions are not experimental measurements of binding affinity.
+
+The platform must distinguish between predicted interaction quality, predicted affinity and experimentally measured binding.
+
+It should also communicate uncertainty and avoid presenting a single score as definitive evidence of biological activity.
+
+### Expected Output
+
+For each candidate:
+
+- Predicted binding pose.
+- Interaction map.
+- Interacting amino acids.
+- Potential structural conflicts.
+- Docking or scoring results.
+- Prediction confidence or uncertainty estimates.
+
+---
+
+## 3.5. Multi-Objective Molecular Optimization
+
+### Purpose
+
+The platform should not simply generate molecules and rank them according to one predicted binding score.
+
+It should identify candidates that offer a reasonable balance between biological compatibility, physicochemical properties, chemical feasibility and novelty.
+
+### Optimization Criteria
+
+| Objective | Evaluation |
+|---|---|
+| Binding compatibility | Predicted protein–ligand interaction |
+| Selectivity | Potential interaction with related and unwanted targets |
+| Solubility | Predicted aqueous solubility |
+| Drug-likeness | Physicochemical and structural properties |
+| Toxicity | Early computational toxicity indicators |
+| ADME | Absorption, distribution, metabolism and excretion predictions |
+| Stability | Chemical and metabolic stability estimates |
+| Synthesizability | Estimated synthetic accessibility |
+| Novelty | Structural novelty relative to known compounds |
+| Diversity | Structural variation across the candidate set |
+
+### Optimization Strategy
+
+A multi-objective optimization algorithm should balance the different evaluation criteria.
+
+Possible methods include:
+
+- Weighted multi-objective scoring.
+- Pareto optimization.
+- Bayesian optimization.
+- Reinforcement learning.
+- Active learning.
+
+The platform should preserve individual property scores rather than hiding all evaluation behind one combined ranking.
+
+### Expected Output
+
+A ranked collection of candidates, including:
+
+- Individual property predictions.
+- Overall prioritization scores.
+- Trade-offs between objectives.
+- Prediction uncertainty.
+- Reasons for prioritization.
+
+---
+
+## 3.6. Experimental Feedback and Active Learning
+
+### Purpose
+
+Develop a mechanism that allows the platform to improve as experimental evidence becomes available.
+
+This component represents the long-term design–make–test–learn capability.
+
+### Workflow
+
+**1. Candidate generation**
+
+The platform generates and ranks molecular candidates.
+
+**2. Experimental selection**
+
+Researchers select candidates for synthesis and laboratory testing.
+
+**3. Experimental data submission**
+
+Researchers upload measurements such as:
+
+- Binding affinity.
+- IC50.
+- EC50.
+- Solubility.
+- Experimental toxicity.
+- Other relevant assay results.
+
+Each measurement should include units, assay type, conditions and provenance.
+
+**4. Prediction comparison**
+
+The platform compares predicted results against experimental observations.
+
+**5. Model evaluation**
+
+The system identifies prediction errors, systematic biases and areas where additional training data are needed.
+
+**6. Model improvement**
+
+The platform can update suitable predictive models and use active learning to select the next most informative candidates.
+
+### Important Consideration
+
+Experimental data should be versioned and quality-controlled.
+
+Model retraining should be evaluated against independent data to avoid data leakage and misleading improvements.
+
+The platform should not automatically retrain every model on every uploaded measurement without validation.
+
+---
+
+# 4. DATASETS AND KNOWLEDGE SOURCES
+
+The project will require several complementary data sources. No single database provides all the information necessary for protein structures, molecular generation, binding affinity, molecular properties and experimental validation.
+
+## 4.1. Protein Structure Data
+
+| Database | Intended Use |
+|---|---|
+| Protein Data Bank (PDB) | Experimentally determined protein structures and protein–ligand complexes |
+| AlphaFold Protein Structure Database | Predicted protein structures |
+| RCSB PDB resources | Structure metadata and associated biological information |
+
+Primary source: https://www.rcsb.org/
+
+## 4.2. Molecular and Chemical Data
+
+| Database | Intended Use |
+|---|---|
+| PubChem | Molecular structures, identifiers and chemical information |
+| ChEMBL | Bioactive compounds and associated experimental measurements |
+| ZINC | Purchasable and commercially available chemical compounds |
+| BindingDB | Protein–ligand binding affinity measurements |
+| DrugBank | Drug and target information, subject to licensing |
+| QM9 | Small-molecule structures and quantum chemical properties |
+
+## 4.3. Molecular Property Datasets
+
+| Dataset | Intended Use |
+|---|---|
+| ESOL | Aqueous solubility prediction |
+| FreeSolv | Hydration free-energy prediction |
+| Lipophilicity datasets | Molecular lipophilicity prediction |
+| Tox21 | Toxicity-related prediction tasks |
+| ClinTox | Clinical toxicity classification |
+| MoleculeNet benchmarks | Standardized molecular machine-learning evaluation |
+
+## 4.4. Protein–Ligand Interaction Data
+
+The project should investigate:
+
+- PDBbind.
+- BindingDB.
+- ChEMBL.
+- CrossDocked datasets.
+- Relevant protein–ligand complex collections.
+
+These sources should be selected according to the intended prediction task.
+
+For example, affinity prediction requires appropriate experimental measurements, while pose prediction requires suitable structural complexes.
+
+## 4.5. Dataset Preparation
+
+Before training, the data pipeline must address:
+
+- Duplicate molecules.
+- Duplicate or highly similar protein structures.
+- Inconsistent molecular identifiers.
+- Missing values.
+- Different experimental measurement units.
+- Protein and ligand structure quality.
+- Conflicting assay conditions.
+- Train/test data leakage.
+
+Where possible, evaluation should use scaffold splits and protein or sequence-aware splits rather than relying exclusively on random splits.
+
+The system should also preserve database identifiers, source references, dataset versions and licensing information.
+
+---
+
+# 5. PROPOSED TECHNICAL ARCHITECTURE
+
+The platform should use a modular architecture so that individual models can be developed, evaluated and replaced independently.
+
+## 5.1. Core Architecture
+
+### Module A — Protein Processing
+
+Responsibilities:
+
+- Structure loading.
+- Protein preprocessing.
+- Binding-pocket identification.
+- Protein graph construction.
+- Structural feature extraction.
+
+Potential technologies:
+
+- Biopython.
+- RDKit.
+- PDBFixer.
+- BioPython structural utilities.
+- PyTorch Geometric.
+- Relevant geometric deep-learning libraries.
+
+### Module B — Molecular Processing
+
+Responsibilities:
+
+- SMILES processing.
+- Molecular graph construction.
+- Fragment extraction.
+- Attachment-point identification.
+- Molecular validation.
+- Conformer generation.
+
+Potential technologies:
+
+- RDKit.
+- PyTorch.
+- PyTorch Geometric.
+- Open Babel where appropriate.
+
+### Module C — Molecular Generation
+
+Responsibilities:
+
+- Fragment linking.
+- Fragment growing.
+- Fragment merging.
+- Protein-conditioned generation.
+- Candidate diversity management.
+
+Potential model families:
+
+- GNN-based generative models.
+- Graph autoregressive models.
+- Variational graph models.
+- Reinforcement-learning approaches.
+- Three-dimensional diffusion models.
+
+### Module D — Interaction Prediction
+
+Responsibilities:
+
+- Protein–ligand preparation.
+- Docking.
+- Pose evaluation.
+- Interaction identification.
+- Affinity estimation.
+- Prediction uncertainty.
+
+Potential tools to investigate:
+
+- AutoDock Vina.
+- GNINA.
+- DiffDock.
+- Relevant machine-learning affinity models.
+
+### Module E — Molecular Optimization
+
+Responsibilities:
+
+- Physicochemical property prediction.
+- ADMET prediction.
+- Synthetic accessibility estimation.
+- Novelty analysis.
+- Multi-objective ranking.
+
+### Module F — Data and Feedback
+
+Responsibilities:
+
+- Molecular database management.
+- Protein structure storage.
+- Prediction history.
+- Experimental results.
+- Model versioning.
+- Active learning.
+
+### Module G — Application Interface
+
+Responsibilities:
+
+- User accounts and projects.
+- Protein and fragment uploads.
+- Molecular generation configuration.
+- Candidate visualization.
+- Analysis dashboards.
+- 3D molecular interaction workspace.
+- Export and reporting.
+
+---
+
+# 6. MODEL TRAINING AND EVALUATION STRATEGY
+
+The project should not attempt to train every component from scratch.
+
+A combination of pretrained models, established computational chemistry methods and newly developed models is likely to be more practical.
+
+## 6.1. Initial Development
+
+The existing molecular generation and property-prediction prototype will serve as the starting point.
+
+Its current capabilities include:
+
+- Combining selected molecular fragments using predefined linkers.
+- Generating molecular structures.
+- Calculating molecular descriptors.
+- Predicting solubility using an ESOL-trained GNN.
+- Generating three-dimensional conformers.
+
+However, these capabilities do not yet establish protein-conditioned generation or validated protein–ligand interaction prediction.
+
+The existing code should first be refactored into reusable modules and independently evaluated.
+
+## 6.2. Training Strategy
+
+**Phase 1: Molecular generation**
+
+Establish chemical validity, fragment preservation, diversity and novelty.
+
+**Phase 2: Molecular property prediction**
+
+Train and benchmark property models using appropriate molecular datasets.
+
+**Phase 3: Protein representation**
+
+Develop protein pocket representations and evaluate structural preprocessing.
+
+**Phase 4: Protein–ligand interaction prediction**
+
+Train or adapt suitable models using protein–ligand structural and experimental datasets.
+
+**Phase 5: Protein-conditioned generation**
+
+Combine protein and molecular representations to condition candidate generation.
+
+**Phase 6: Multi-objective optimization**
+
+Introduce candidate selection and optimization using multiple predictive objectives.
+
+**Phase 7: Feedback learning**
+
+Integrate experimental measurements and evaluate active-learning strategies.
+
+## 6.3. Evaluation Metrics
+
+| Component | Example Evaluation Metrics |
+|---|---|
+| Molecular generation | Validity, uniqueness, novelty, diversity |
+| Fragment preservation | Structural similarity and substructure retention |
+| Property prediction | RMSE, MAE, R² |
+| Binding affinity | RMSE, MAE, Pearson and Spearman correlation |
+| Pose prediction | RMSD and pose success rate |
+| Interaction prediction | Precision, recall, F1 and task-specific metrics |
+| Optimization | Pareto performance and constraint satisfaction |
+| ADMET | Task-specific classification or regression metrics |
+| Active learning | Performance improvement versus data or experiment budget |
+
+Evaluation must use appropriate independent test sets and baselines.
+
+For protein-conditioned generation, comparisons should include suitable target-independent generation methods and existing target-aware approaches.
+
+The project should report limitations and failed experiments rather than only presenting the best-performing results.
+
+---
+
+# 7. INTERACTIVE WEB PLATFORM AND 3D WORKSPACE
+
+## 7.1. Purpose
+
+The final product will include a web-based interface through which researchers can access the molecular discovery engine without directly interacting with Python scripts, command-line tools or model-training code.
+
+The interface should provide a unified environment for configuring experiments, running computational workflows, inspecting results and managing research projects.
+
+The user experience should be designed around the actual scientific workflow.
+
+## 7.2. Main Interface Structure
+
+The platform should contain the following sections.
+
+### A. Research Dashboard
+
+The dashboard should display:
+
+- Active research projects.
+- Protein targets under investigation.
+- Molecular generation jobs.
+- Number of candidates generated.
+- Completed computational analyses.
+- Candidate rankings.
+- Recent experimental results.
+- Model and workflow status.
+
+### B. Protein Target Workspace
+
+Researchers should be able to:
+
+- Upload PDB or mmCIF files.
+- Search available protein structures.
+- View protein metadata.
+- Select protein chains.
+- Identify binding pockets.
+- Choose a binding pocket manually.
+- Inspect amino acids surrounding the selected pocket.
+- Save protein targets to their research projects.
+
+### C. Molecular Fragment Workspace
+
+Researchers should be able to:
+
+- Upload molecular fragments.
+- Paste SMILES strings.
+- Import SDF files.
+- Search available chemical databases.
+- View molecular structures.
+- Select attachment points.
+- Define fragments to preserve.
+- Configure linker-generation constraints.
+
+### D. Molecular Generation Configuration
+
+This section will allow researchers to define the molecular design experiment.
+
+Possible parameters include:
+
+- Number of molecules to generate.
+- Starting fragments.
+- Fragment linking, growing or merging.
+- Maximum molecular weight.
+- Molecular size constraints.
+- Permitted functional groups.
+- Structural similarity constraints.
+- Desired physicochemical properties.
+- Protein target and binding pocket.
+- Optimization objectives.
+
+The interface should expose scientifically meaningful parameters without requiring users to understand the internal implementation of every model.
+
+### E. Candidate Analysis Dashboard
+
+Every generated candidate should have a dedicated analysis view.
+
+The dashboard should show:
+
+- Molecular structure.
+- SMILES.
+- Molecular weight.
+- LogP.
+- TPSA.
+- Hydrogen-bond donors and acceptors.
+- Rotatable bonds.
+- Solubility prediction.
+- Drug-likeness indicators.
+- Synthetic accessibility estimates.
+- Predicted protein interaction results.
+- Docking or affinity estimates.
+- Prediction uncertainty.
+- Novelty and structural similarity.
+
+Researchers should be able to sort, filter and compare candidates.
+
+### F. Interactive 3D Molecular Workspace
+
+This will be one of the platform's central interface components.
+
+The workspace should allow researchers to interact directly with the protein–ligand complex.
+
+**Protein visualization**
+
+- Rotate and zoom the protein structure.
+- Change between ribbon, surface, cartoon and stick representations.
+- Display individual chains.
+- Highlight the binding pocket.
+- Select and inspect amino acids.
+
+**Ligand visualization**
+
+- Display generated molecular structures in three dimensions.
+- Rotate and inspect candidate conformations.
+- Highlight functional groups.
+- Show molecular attachment points.
+- Compare different conformers.
+
+**Protein–ligand interaction visualization**
+
+- Display the ligand within the predicted binding pocket.
+- Highlight hydrogen bonds.
+- Show hydrophobic contacts.
+- Display electrostatic interactions where supported.
+- Identify possible steric clashes.
+- Highlight interacting amino acids.
+- Display relevant distances.
+
+**Interactive candidate comparison**
+
+Researchers should be able to select two or more candidates and compare their predicted binding poses and interactions.
+
+The system should support side-by-side comparison and clear identification of structural differences.
+
+**Scientific inspection**
+
+Selecting an amino acid should display its identity, residue number, relevant structural information and interactions with the candidate ligand.
+
+Selecting an atom in the ligand should display its chemical properties and nearby protein residues.
+
+### G. Experimental Results Workspace
+
+Researchers should be able to:
+
+- Upload experimental measurements.
+- Associate measurements with candidate molecules.
+- Record assay conditions.
+- Compare experimental and predicted values.
+- Track model performance.
+- Review previous design cycles.
+
+### H. Export and Reporting
+
+The platform should support exporting:
+
+- SMILES files.
+- SDF and MOL structures.
+- Protein–ligand complex structures.
+- Candidate ranking tables.
+- Molecular property reports.
+- Interaction analysis reports.
+- Three-dimensional visualization images.
+- Research experiment summaries.
+
+The platform should retain the provenance of computational results, including model version, input structures and analysis settings.
+
+## 7.3. Proposed Interface Technology
+
+**Frontend**
+
+- React or Next.js.
+- TypeScript.
+- Tailwind CSS.
+- Three.js or React Three Fiber.
+
+**Molecular visualization**
+
+- Mol* for macromolecular structure visualization.
+- 3Dmol.js or another suitable molecular viewer.
+- RDKit-based molecular depiction and structure processing.
+
+The final choice should be tested against the required interaction and visualization features. The interface may use different visualization libraries for protein structures and small molecules.
+
+**Backend**
+
+- Python.
+- FastAPI.
+- PyTorch.
+- RDKit.
+- PyTorch Geometric.
+
+**Data storage**
+
+- PostgreSQL for users, projects and experiment metadata.
+- Object storage for uploaded structures and generated files.
+- A suitable database or indexing system for molecular search.
+
+**Background computation**
+
+- Celery or another job-processing framework.
+- Redis or an appropriate message broker.
+- GPU-enabled workers for computationally intensive models.
+
+The application should execute long-running molecular generation, docking and optimization jobs asynchronously.
+
+## 7.4. Interface Workflow
+
+A typical researcher workflow should be:
+
+1. Create a research project.
+2. Upload or select a protein structure.
+3. Identify or select the binding pocket.
+4. Upload or select starting molecular fragments.
+5. Configure molecular generation objectives.
+6. Launch the AI generation workflow.
+7. Review generated molecular candidates.
+8. Inspect protein–ligand interactions in the 3D workspace.
+9. Compare and rank promising candidates.
+10. Export selected candidates and reports.
+11. Upload laboratory results when available.
+12. Use the results to inform subsequent generation cycles.
+
+The interface should make each stage visible and allow researchers to return to previous stages without losing project data.
+
+---
+
+# 8. COMMERCIAL PRODUCT POSITIONING
+
+## 8.1. Initial Product
+
+The initial commercial product should be positioned as an:
+
+**AI-Assisted Molecular Fragment Design and Prioritization Platform.**
+
+Its primary function will be to help computational chemists and research groups generate, evaluate and prioritize molecular candidates from selected starting fragments.
+
+It will not initially claim to discover clinically effective drugs or independently identify new treatments.
+
+## 8.2. Target Customers
+
+Potential customers include:
+
+- Academic computational chemistry laboratories.
+- Structural biology research groups.
+- Pharmaceutical research teams.
+- Biotechnology startups.
+- Contract research organizations.
+- Drug-discovery research organizations.
+
+## 8.3. Initial Commercial Model
+
+The recommended entry strategy is a software-supported computational research service.
+
+A research group provides a target protein and starting fragments. The platform processes the inputs, generates and evaluates candidate molecules, and produces a structured computational report.
+
+Potential revenue sources include:
+
+1. Paid computational molecular-design projects.
+2. Custom protein–ligand analysis services.
+3. Research collaboration agreements.
+4. Later, platform subscriptions.
+5. API access for external computational workflows.
+6. Enterprise licensing.
+
+Commercial viability must be established through customer interviews, pilot projects and evidence that the platform provides value beyond existing alternatives.
+
+## 8.4. Potential Competitive Differentiation
+
+The platform should aim to differentiate itself through:
+
+- Protein-conditioned fragment generation.
+- Integration of generation and interaction analysis.
+- Multi-objective candidate ranking.
+- Transparent molecular and protein interaction visualization.
+- Experimental feedback and active learning.
+- Reproducible research workflows.
+- Accessible web-based molecular design.
+
+These are product hypotheses to validate, not established competitive advantages.
+
+---
+
+# 9. DEVELOPMENT ROADMAP
+
+The project should be developed incrementally, with each stage producing a testable deliverable.
+
+| Phase | Main Development Activities | Deliverable |
+|---|---|---|
+| Phase 1 | Audit and refactor existing code; establish baselines | Reproducible molecular-generation prototype |
+| Phase 2 | Improve fragment linking, growing and merging | Molecular generation engine |
+| Phase 3 | Integrate molecular datasets and property models | Molecular evaluation engine |
+| Phase 4 | Implement protein preprocessing and pocket detection | Protein analysis engine |
+| Phase 5 | Integrate docking and interaction analysis | Protein–ligand evaluation engine |
+| Phase 6 | Develop protein-conditioned generation | Target-aware generation prototype |
+| Phase 7 | Implement multi-objective optimization | Candidate prioritization engine |
+| Phase 8 | Develop web backend and frontend | Functional research platform |
+| Phase 9 | Implement interactive 3D visualization | Interactive molecular workspace |
+| Phase 10 | Integrate experimental feedback and active learning | Iterative discovery workflow |
+| Phase 11 | Conduct benchmark studies and pilot projects | Validated initial product |
+
+The development order may be adjusted when technical dependencies or evaluation results require it. The interface can be developed in parallel with the computational modules once their input and output contracts are stable.
+
+# 10. SCIENTIFIC VALIDATION AND SUCCESS CRITERIA
+
+The project should be considered successful only when its components demonstrate measurable performance.
+
+## 10.1. Molecular Generation
+
+The generation system should demonstrate:
+
+- High chemical validity.
+- Reproducible generation.
+- Meaningful molecular diversity.
+- Preservation of required fragments.
+- Novelty relative to appropriate reference databases.
+- Competitive performance against relevant baseline methods.
+
+## 10.2. Protein–Ligand Evaluation
+
+The interaction pipeline should demonstrate:
+
+- Correct processing of protein–ligand structures.
+- Plausible ligand poses.
+- Reliable identification of supported interaction types.
+- Benchmark performance against appropriate reference methods.
+- Calibrated uncertainty where possible.
+
+## 10.3. Molecular Optimization
+
+The optimization component should demonstrate that its selected candidates satisfy defined constraints and achieve a measurable balance between competing properties.
+
+## 10.4. Interface
+
+The application should demonstrate:
+
+- Reliable structure uploads.
+- Reproducible computational jobs.
+- Interactive protein and ligand visualization.
+- Accurate association between candidates and analysis results.
+- Successful export of molecular structures and reports.
+
+## 10.5. Commercial Validation
+
+The initial product should be tested with real computational chemistry or drug-discovery researchers.
+
+Important indicators include:
+
+- Whether researchers can complete a workflow without developer assistance.
+- Whether generated results are useful for their research.
+- Whether the platform saves meaningful analysis time.
+- Whether candidate prioritization is trusted.
+- Whether customers are willing to pay for the service.
+
+---
+
+# 11. RISKS AND TECHNICAL CONSIDERATIONS
+
+### Scientific risks
+
+Predicted binding does not establish experimental binding, and predicted binding does not establish biological activity.
+
+Molecular generation can produce structures that are chemically valid but synthetically impractical.
+
+Predicted ADMET properties may not translate into experimental or clinical outcomes.
+
+### Data risks
+
+Training datasets may contain duplicated compounds, inconsistent assay conditions and structural biases.
+
+Data leakage can make model performance appear stronger than it is.
+
+Database and pretrained-model licenses must be reviewed before commercial deployment.
+
+### Engineering risks
+
+Protein processing, docking, molecular dynamics and generative models can require substantial computational resources.
+
+Long-running jobs must be managed through asynchronous workers.
+
+The application must retain the connection between each prediction, its input data and the exact model version used.
+
+### Commercial risks
+
+Established companies and research groups already offer fragment-based molecular design, docking and generative chemistry tools.
+
+The product must demonstrate a measurable advantage in a defined workflow before making broad claims about its commercial differentiation.
+
+---
+
+# 12. FINAL PROJECT DELIVERABLES
+
+The complete project should produce the following:
+
+**A. Computational deliverables**
+
+1. Protein structure preprocessing module.
+2. Binding-pocket identification module.
+3. Molecular fragment processing module.
+4. Molecular fragment generation engine.
+5. Protein-conditioned molecular generation model.
+6. Protein–ligand interaction analysis pipeline.
+7. Molecular property and ADMET prediction modules.
+8. Multi-objective candidate optimization engine.
+9. Experimental feedback and active-learning module.
+
+**B. Software deliverables**
+
+1. Modular Python backend.
+2. REST API.
+3. Molecular and protein data management system.
+4. Background computational job system.
+5. Research project management functionality.
+6. Interactive web application.
+7. Three-dimensional protein–ligand visualization workspace.
+8. Candidate comparison and reporting system.
+
+**C. Scientific deliverables**
+
+1. Dataset documentation.
+2. Model architecture documentation.
+3. Training and evaluation reports.
+4. Benchmark comparisons.
+5. Reproducible experiments.
+6. Scientific limitations and validation report.
+
+**D. Commercial deliverables**
+
+1. Functional initial product.
+2. Demonstration workflow.
+3. Pilot research projects.
+4. Customer feedback.
+5. Initial commercial service offering.
+
+# 13. CONCLUSION
+
+The proposed AI Molecular Discovery Engine is intended to evolve from a molecular fragment-generation prototype into a broader protein-guided molecular design and prioritization platform.
+
+Its central contribution will not simply be the ability to combine molecular fragments. It will be the integration of molecular generation, protein structural information, interaction analysis, multi-objective optimization and experimental feedback into one coherent computational workflow.
+
+The interactive web application will make this workflow accessible to researchers, allowing them to configure molecular design experiments, inspect protein–ligand interactions in three dimensions, compare candidates and export reproducible results.
+
+The immediate priority is to establish a reliable molecular generation and evaluation engine, then progressively integrate protein-conditioned generation and interaction prediction.
+
+The long-term objective is to create a scientifically credible and commercially useful research platform that helps researchers make better-informed decisions about which molecular candidates should advance to laboratory investigation.
+
+**Proposed product identity:** AI Molecular Discovery Engine — a protein-guided platform for molecular fragment generation, optimization and computational prioritization.
